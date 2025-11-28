@@ -20,6 +20,7 @@ export interface SpotifyTrack {
   name: string;
   artists: Array<{ name: string }>;
   album: {
+    name: string;
     images: Array<{ url: string; width: number }>;
   };
   external_urls: { spotify: string };

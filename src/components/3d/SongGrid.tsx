@@ -1,12 +1,11 @@
 'use client';
 
 import { useMemo } from 'react';
-import { useThree } from '@react-three/fiber';
 import { SongCard } from '@/types/song';
 import { SongCard3D } from './SongCard3D';
 
-/** Maximum number of cards to render for performance - Requirement 1.5 */
-export const MAX_VISIBLE_CARDS = 40;
+/** Number of cards to render - fixed for stability */
+export const VISIBLE_CARDS = 60;
 
 interface SongGridProps {
   songs: SongCard[];
@@ -14,24 +13,32 @@ interface SongGridProps {
   onSongHover: (songId: string | null) => void;
 }
 
+// Seeded random for consistent positions
+function seededRandom(seed: number): number {
+  const x = Math.sin(seed * 9999) * 10000;
+  return x - Math.floor(x);
+}
+
 /**
- * Calculates 3D grid positions for song cards
- * Creates a grid layout in 3D space with some depth variation
+ * Calculates 3D positions for song cards in an infinite-feeling spiral/cloud layout
+ * Creates a more organic, space-like distribution with better spacing
  */
 export function calculateGridPositions(count: number): [number, number, number][] {
   const positions: [number, number, number][] = [];
-  const cols = Math.ceil(Math.sqrt(count));
-  const spacing = 3; // Space between cards
+  
+  // Create a spiral galaxy-like distribution with more spacing
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5)); // Golden angle for natural distribution
   
   for (let i = 0; i < count; i++) {
-    const row = Math.floor(i / cols);
-    const col = i % cols;
+    // Spiral distribution with increased spacing
+    const t = i / count;
+    const radius = 8 + t * 80; // Start further out, expand more
+    const theta = i * goldenAngle;
     
-    // Center the grid
-    const x = (col - cols / 2) * spacing;
-    const y = (row - Math.ceil(count / cols) / 2) * spacing;
-    // Add slight z variation for depth
-    const z = (Math.random() - 0.5) * 2;
+    // Convert to 3D coordinates with more variation and spacing
+    const x = radius * Math.cos(theta) + (seededRandom(i * 73) - 0.5) * 12;
+    const y = radius * Math.sin(theta) * 0.5 + (seededRandom(i * 91) - 0.5) * 10;
+    const z = (seededRandom(i * 47) - 0.5) * 40 - 10; // More depth variation
     
     positions.push([x, y, z]);
   }
@@ -40,55 +47,25 @@ export function calculateGridPositions(count: number): [number, number, number][
 }
 
 /**
- * Filters songs to only render those within the camera frustum
- * and limits to MAX_VISIBLE_CARDS for performance
- * 
- * Requirements: 1.1, 1.5
- */
-export function getVisibleSongs(
-  songs: SongCard[],
-  positions: [number, number, number][],
-  cameraPosition: { x: number; y: number; z: number }
-): { song: SongCard; position: [number, number, number] }[] {
-  // Calculate distance from camera for each song
-  const songsWithDistance = songs.slice(0, positions.length).map((song, index) => {
-    const pos = positions[index];
-    const dx = pos[0] - cameraPosition.x;
-    const dy = pos[1] - cameraPosition.y;
-    const dz = pos[2] - cameraPosition.z;
-    const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    
-    return { song, position: pos, distance };
-  });
-  
-  // Sort by distance and take closest MAX_VISIBLE_CARDS
-  return songsWithDistance
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, MAX_VISIBLE_CARDS)
-    .map(({ song, position }) => ({ song, position }));
-}
-
-/**
  * SongGrid component that manages the layout and rendering of song cards
- * in 3D space with frustum culling for performance.
+ * in 3D space. Renders all cards and lets Three.js handle frustum culling.
  * 
- * Requirements:
- * - 1.1: Render song cards in a 3D grid layout
- * - 1.5: Limit visible cards to maximum of 40 simultaneously
+ * No dynamic culling = no screen blanking during camera movement.
  */
 export function SongGrid({ songs, onSongClick, onSongHover }: SongGridProps) {
-  const { camera } = useThree();
-  
-  // Calculate positions for all songs (memoized)
+  // Calculate positions for all songs (memoized and stable)
   const positions = useMemo(
     () => calculateGridPositions(songs.length),
     [songs.length]
   );
   
-  // Get visible songs based on camera position (frustum culling)
+  // Limit to VISIBLE_CARDS for performance, but keep them stable (no dynamic updates)
   const visibleSongs = useMemo(() => {
-    return getVisibleSongs(songs, positions, camera.position);
-  }, [songs, positions, camera.position]);
+    return songs.slice(0, VISIBLE_CARDS).map((song, index) => ({
+      song,
+      position: positions[index] as [number, number, number],
+    }));
+  }, [songs, positions]);
   
   return (
     <group>

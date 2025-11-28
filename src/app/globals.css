@@ -3,9 +3,14 @@
 @tailwind utilities;
 
 :root {
+  /* Requirement 10.1, 10.2, 10.3: Theme colors */
   --background: #000000;
   --foreground: #ffffff;
   --accent: #31b8c6;
+  
+  /* Font variables */
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-outfit: 'Outfit', system-ui, sans-serif;
 }
 
 * {
@@ -20,10 +25,16 @@ body {
   overflow-x: hidden;
   background-color: var(--background);
   color: var(--foreground);
+  height: 100%;
 }
 
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Headings use Outfit font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-outfit), system-ui, sans-serif;
 }
 
 a {
@@ -31,7 +42,7 @@ a {
   text-decoration: none;
 }
 
-/* Glassmorphism utility */
+/* Glassmorphism utility - Requirement 10.5 */
 .glass {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
@@ -39,9 +50,15 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Neon glow effect */
+/* Neon glow effect - Requirement 10.2 */
 .neon-glow {
   box-shadow: 0 0 20px rgba(49, 184, 198, 0.5),
               0 0 40px rgba(49, 184, 198, 0.3),
               0 0 60px rgba(49, 184, 198, 0.1);
+}
+
+/* Smooth transitions - Requirement 10.6 */
+.transition-smooth {
+  transition-duration: 250ms;
+  transition-timing-function: ease-out;
 }

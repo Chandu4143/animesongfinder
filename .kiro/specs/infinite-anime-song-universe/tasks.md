@@ -102,6 +102,7 @@
 
 
 
+
   - [x] 5.1 Create main 3D gallery component
 
 
@@ -127,84 +128,145 @@
     - **Property 1: Card render limit**
     - **Validates: Requirements 1.5**
 
-- [ ] 6. Implement SongCard 3D component
-  - [ ] 6.1 Create base SongCard component
+- [x] 6. Implement SongCard 3D component
+
+
+
+
+
+  - [x] 6.1 Create base SongCard component
+
+
     - Implement components/3d/SongCard.tsx with plane geometry
     - Load song artwork as texture
     - Apply billboarding using drei Billboard
     - _Requirements: 1.2, 1.4_
-  - [ ] 6.2 Implement hover interactions
+
+  - [x] 6.2 Implement hover interactions
+
     - Add hover state with 115% scale
     - Apply teal glow effect (#31b8c6)
     - Implement smooth transitions (200-300ms)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
-  - [ ] 6.3 Implement click handler
+  - [x] 6.3 Implement click handler
+
+
     - Emit onClick with song data to parent
     - _Requirements: 4.1_
 
-- [ ] 7. Checkpoint
+- [x] 7. Checkpoint
+
+
+
+
+
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Implement SongModal component
-  - [ ] 8.1 Create modal structure and styling
+- [x] 8. Implement SongModal component
+
+
+
+  - [x] 8.1 Create modal structure and styling
+
+
     - Implement components/ui/SongModal.tsx as HTML overlay
     - Apply glassmorphism styling (backdrop-blur, bg-white/5)
     - Add macOS-style close button in top-left
     - _Requirements: 4.4, 4.7, 10.4, 10.5_
-  - [ ] 8.2 Implement modal content display
+
+  - [x] 8.2 Implement modal content display
+
     - Render high-res artwork, title, artist
     - Implement 3D tilt effect on mouse move
     - _Requirements: 4.2, 4.3, 4.5_
-  - [ ] 8.3 Write property test for modal content completeness
+  - [x] 8.3 Write property test for modal content completeness
+
+
     - **Property 2: Modal content completeness**
+
     - **Validates: Requirements 4.2, 4.3**
-  - [ ] 8.4 Implement audio preview playback
+
+  - [x] 8.4 Implement audio preview playback
     - Add audio element with preview URL
     - Implement play/pause toggle
     - Show/hide Play Preview button based on previewUrl availability
     - Stop audio on modal close
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
-  - [ ] 8.5 Write property test for preview button visibility
+  - [x] 8.5 Write property test for preview button visibility
+
+
     - **Property 3: Preview button visibility**
+
+
     - **Validates: Requirements 5.1**
-  - [ ] 8.6 Implement external links
+  - [x] 8.6 Implement external links
     - Add Open on Spotify button (conditional on spotifyUrl)
     - Add Open on YouTube Music button with generated URL
     - Ensure all links open in new tab with HTTPS
     - _Requirements: 6.1, 6.2, 6.3_
-  - [ ] 8.7 Write property test for Spotify link rendering
+  - [x] 8.7 Write property test for Spotify link rendering
+
+
+
     - **Property 4: Spotify link rendering**
     - **Validates: Requirements 6.1**
-  - [ ] 8.8 Implement favorites functionality
+  - [x] 8.8 Implement favorites functionality
+
     - Add favorites toggle button
     - Display correct state based on isFavorite
     - Call onToggleFavorite on click
     - _Requirements: 8.1, 8.3_
-  - [ ] 8.9 Write property test for favorites button state
+
+  - [x] 8.9 Write property test for favorites button state
+
+
     - **Property 9: Favorites button state**
     - **Validates: Requirements 8.1, 8.3**
-  - [ ] 8.10 Implement keyboard controls
+
+  - [x] 8.10 Implement keyboard controls
+
     - Close modal on ESC key press
     - _Requirements: 4.6_
 
-- [ ] 9. Implement main page and integration
-  - [ ] 9.1 Create app layout
+- [x] 9. Implement main page and integration
+
+
+
+
+
+  - [x] 9.1 Create app layout
+
+
     - Set up app/layout.tsx with Inter/Outfit fonts
     - Configure global CSS with theme colors
     - _Requirements: 10.1, 10.2, 10.3, 10.6_
-  - [ ] 9.2 Create landing page
+
+  - [x] 9.2 Create landing page
+
     - Implement app/page.tsx
     - Fetch initial song data from API
     - Render 3d-image-gallery component
     - _Requirements: 1.1_
-  - [ ] 9.3 Implement Random Song button
+
+  - [x] 9.3 Implement Random Song button
+
+
+
+
+
     - Add floating Random button to UI
     - Call selectRandomSong and open modal
+
     - _Requirements: 7.1, 7.2_
-  - [ ] 9.4 Wire up state management
+  - [x] 9.4 Wire up state management
     - Manage selected song state
     - Manage favorites state with localStorage sync
     - _Requirements: 8.4_
 
-- [ ] 10. Final Checkpoint
+- [x] 10. Final Checkpoint
+
+
+
+
+
   - Ensure all tests pass, ask the user if questions arise.

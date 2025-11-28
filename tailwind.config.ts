@@ -18,6 +18,10 @@ const config: Config = {
         accent: '#31b8c6',
         foreground: '#ffffff',
       },
+      fontFamily: {
+        inter: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        outfit: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
+      },
       borderRadius: {
         'mac': '16px',
       },

@@ -14,27 +14,47 @@ import * as THREE from 'three';
  */
 export function Starfield() {
   const starsRef = useRef<THREE.Points>(null);
+  const starsRef2 = useRef<THREE.Points>(null);
 
   // Slow drift animation for the starfield
   useFrame((_, delta) => {
     if (starsRef.current) {
       // Very slow rotation to create drift effect
-      starsRef.current.rotation.x += delta * 0.01;
-      starsRef.current.rotation.y += delta * 0.005;
+      starsRef.current.rotation.x += delta * 0.008;
+      starsRef.current.rotation.y += delta * 0.004;
+    }
+    if (starsRef2.current) {
+      // Counter-rotation for depth
+      starsRef2.current.rotation.x -= delta * 0.003;
+      starsRef2.current.rotation.y += delta * 0.006;
     }
   });
 
   return (
-    <Stars
-      ref={starsRef}
-      radius={100}      // Radius of the sphere containing stars
-      depth={50}        // Depth of the star field
-      count={5000}      // Number of stars
-      factor={4}        // Size factor
-      saturation={0}    // White stars
-      fade              // Fade stars at edges
-      speed={0.5}       // Built-in twinkle speed
-    />
+    <>
+      {/* Main star layer */}
+      <Stars
+        ref={starsRef}
+        radius={200}      // Larger radius for infinite feel
+        depth={100}       // Deeper star field
+        count={8000}      // More stars
+        factor={5}        // Larger size factor
+        saturation={0}    // White stars
+        fade              // Fade stars at edges
+        speed={0.3}       // Slower twinkle
+      />
+      {/* Secondary distant star layer for depth */}
+      <Stars
+        ref={starsRef2}
+        radius={300}      // Even larger radius
+        depth={150}       // Very deep
+        count={4000}      // Fewer but distant
+        factor={3}        // Smaller distant stars
+        saturation={0.2}  // Slight color variation
+        fade
+        speed={0.2}
+      />
+    </>
   );
 }
 

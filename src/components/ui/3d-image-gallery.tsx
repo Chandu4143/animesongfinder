@@ -32,14 +32,16 @@ export function ThreeDImageGallery({ songs, onSongClick }: ThreeDImageGalleryPro
     <div className="w-full h-full">
       <Canvas
         dpr={[1, 2]} // Adaptive DPR for performance
-        camera={{ position: [0, 0, 15], fov: 60 }}
+        camera={{ position: [0, 0, 25], fov: 70, near: 0.1, far: 1000 }}
         gl={{ antialias: true, alpha: false }}
       >
-        <color attach="background" args={['#000000']} />
+        <color attach="background" args={['#050510']} />
         
-        {/* Ambient lighting for cards */}
-        <ambientLight intensity={0.5} />
-        <pointLight position={[10, 10, 10]} intensity={1} />
+        {/* Enhanced lighting for better card visibility */}
+        <ambientLight intensity={0.6} />
+        <pointLight position={[10, 10, 20]} intensity={1.2} />
+        <pointLight position={[-10, -10, 20]} intensity={0.8} color="#31b8c6" />
+        <pointLight position={[0, 20, 0]} intensity={0.5} color="#ffffff" />
         
         <Suspense fallback={null}>
           {/* Starfield background - Requirement 1.3 */}
@@ -58,14 +60,17 @@ export function ThreeDImageGallery({ songs, onSongClick }: ThreeDImageGalleryPro
           enableRotate={true}      // 2.1: Mouse drag rotates camera
           enableZoom={true}        // 2.2: Scroll wheel zooms
           enablePan={true}         // 2.3: Middle mouse pans
-          rotateSpeed={0.5}
-          zoomSpeed={0.8}
-          panSpeed={0.5}
-          minDistance={5}
-          maxDistance={50}
+          rotateSpeed={0.6}
+          zoomSpeed={1.2}
+          panSpeed={0.8}
+          minDistance={8}
+          maxDistance={100}        // Allow zooming out further for infinite feel
           // 2.4: Smooth easing (damping provides 200-300ms feel)
           enableDamping={true}
-          dampingFactor={0.05}
+          dampingFactor={0.08}
+          // Allow full rotation for exploration
+          maxPolarAngle={Math.PI}
+          minPolarAngle={0}
         />
       </Canvas>
     </div>

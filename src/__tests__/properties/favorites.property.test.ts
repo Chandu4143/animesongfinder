@@ -94,7 +94,7 @@ describe('Property 8: Favorites round-trip', () => {
           localStorageMock.clear();
 
           // Add all song IDs
-          const uniqueIds = [...new Set(songIds)];
+          const uniqueIds = Array.from(new Set(songIds));
           uniqueIds.forEach(id => addFavorite(id));
 
           // All should be in favorites
